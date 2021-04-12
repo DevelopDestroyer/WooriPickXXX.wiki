@@ -3,13 +3,22 @@
 ### URL
 [POST] /api/members
 ### Request
-`{`
-    `"name": "이재용",`
-    `"nickname": "이재용",`
-    `"accountNumber": "12345-12345-12345",`
-    `"phoneNumber": "010-1111-1111",`
-    `"password": "000000"`
-`}`
+|Request|
+|------|
+|{
+    "name": "이재용",
+    "nickname": "이재용",
+    "accountNumber": "12345-12345-12345",
+    "phoneNumber": "010-1111-1111",
+    "password": "000000"
+}|
+
+|제목|내용|설명|
+|------|---|---|
+|테스트1|테스트2|테스트3|
+|테스트1|테스트2|테스트3|
+|테스트1|테스트2|테스트3|
+
 ### Response
 `{`
     `"statusCode": "OK",`
