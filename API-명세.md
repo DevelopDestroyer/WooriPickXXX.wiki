@@ -1,5 +1,5 @@
-# 멤버
-## 멤버가입
+# 1. 멤버
+## 1.1. 멤버가입
 ### URL
 [POST] /api/members
 ### Request
@@ -30,11 +30,13 @@
 
 ### Exception
 **아이디가 이미 존재할 경우**
-`{`
-    `"statusCode": "FAIL",`
-    `"message": "동일한 닉네임의 사용자가 존재합니다.",`
-    `"errorCode": "U003"`
-`}`
+```
+{
+    "statusCode": "FAIL",
+    "message": "동일한 닉네임의 사용자가 존재합니다.",
+    "errorCode": "U003"
+}
+```
 
 # 친구
 
