@@ -13,24 +13,21 @@
 }
 ```
 
-|제목|내용|설명|
-|------|---|---|
-|테스트1|테스트2|테스트3|
-|테스트1|테스트2|테스트3|
-|테스트1|테스트2|테스트3|
-
 ### Response
-`{`
-    `"statusCode": "OK",`
-    `"message": "SUCCESS",`
-    `"data": {`
-        `"name": "이재용",`
-        `"id": 5,`
-        `"phoneNumber": "010-1111-1111",`
-        `"accountNumber": "12345-12345-12345",`
-        `"point": 0`
-    `}`
-`}`
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": {
+        "name": "이재용",
+        "id": 5,
+        "phoneNumber": "010-1111-1111",
+        "accountNumber": "12345-12345-12345",
+        "point": 0
+    }
+}
+```
+
 ### Exception
 **아이디가 이미 존재할 경우**
 `{`
