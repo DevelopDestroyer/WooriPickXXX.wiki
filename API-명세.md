@@ -61,26 +61,84 @@
 {
     "statusCode": "OK",
     "message": "SUCCESS",
-    "data": {
-        "name": "이재용",
-        "id": 5,
-        "phoneNumber": "010-1111-1111",
-        "accountNumber": "12345-12345-12345",
-        "point": 0
-    }
+    "data": [
+        {
+            "name": "이태호",
+            "nickname": "태호",
+            "phoneNumber": "010-1111-1234"
+        },
+        {
+            "name": "이진영",
+            "nickname": "진영",
+            "phoneNumber": "010-2222-1234"
+        },
+        {
+            "name": "최서진",
+            "nickname": "서진",
+            "phoneNumber": "010-3333-1234"
+        }
+    ]
 }
 ```
+> 이미 친구인 상태가 아니면서, 친구 신청 가능한 사용자들의 정보를 담고 있습니다.
+> 여기서 nickname은 key로 쓰임에 따라 사용자 친구신청 시 필요하므로 프론트에서 잘 가지고 있어야 합니다.
 
+### Exception
+> 예외처리 없음
+
+## 2.2. 친구추가
+### URL
+[POST] /api/friend
+### Request
+``` 
+    {
+        "userNickname" : "태호",
+        "friendNickname" : "진영"
+    }
 ```
+> userNickname에는 현재 사용자의 닉네임, friendNickname은 사용자가 친구하고자 하는 멤버의 닉네임을 의미 합니다.
 
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": true
+}
 ```
 
 ### Exception
-**아이디가 이미 존재할 경우**
+**이미 친구일 경우**
 ```
 {
     "statusCode": "FAIL",
-    "message": "동일한 닉네임의 사용자가 존재합니다.",
-    "errorCode": "U003"
+    "message": "이미 친구입니다.",
+    "errorCode": "F001"
 }
 ```
+**자기 자신을 친구신청 할 경우**
+```
+{
+    "statusCode": "FAIL",
+    "message": "스스로와 친구는 할 수 없습니다.",
+    "errorCode": "F002"
+}
+```
+**친구를 신청하려는 사용자(userNickname)이 존재하지 않을 경우**
+```
+{
+    "statusCode": "FAIL",
+    "message": "존재하지 않는 사용자입니다.",
+    "errorCode": "U001"
+}
+```
+**대상 친구(friendNickname)가 이 존재하지 않을 경우**
+```
+{
+    "statusCode": "FAIL",
+    "message": "존재하지 않는 사용자입니다.",
+    "errorCode": "U001"
+}
+```
+
