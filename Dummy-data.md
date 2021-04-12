@@ -1,1 +1,1 @@
-d
+[더미데이터 확인하기](https://github.com/DevelopDestroyer/WooriPickXXX/blob/master/back/src/main/resources/import.sql)
