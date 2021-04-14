@@ -40,6 +40,34 @@
 }
 ```
 
+## 1.2. 닉네임 존재유무 확인
+### URL
+[GET] /api/members/nicknameCheck/{nickname}
+### Request
+``` 
+/api/members/nicknameCheck/태호
+```
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": true
+}
+```
+> 결과 data가 true이면 이미 존재하는 닉네임이며, false이면 존재하지 않는 사용자이므로 가입이 가능한 닉네임 임에 유의합니다.
+
+### Exception
+**아이디가 이미 존재할 경우**
+```
+{
+    "statusCode": "FAIL",
+    "message": "동일한 닉네임의 사용자가 존재합니다.",
+    "errorCode": "U003"
+}
+```
+
 # 2. 친구 API
 ## 2.1. 전화번호 리스트로 친구신청 가능한 리스트 받아오기
 ### URL
