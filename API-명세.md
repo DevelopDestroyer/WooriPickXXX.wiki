@@ -68,6 +68,70 @@
 }
 ```
 
+## 1.3. 카테고리
+### URL
+[POST] /api/members/category
+### Request
+``` 
+    {
+        "benefitCategoryList": [
+             {
+                 "userNickname" : "진영",
+                 "categoryId" : 103
+             },
+             {
+                 "userNickname" : "진영",
+                 "categoryId" : 106
+             }
+         ]
+    }
+```
+> 이 요청을 보내기 위해서는 멤버가입이 선행되어 있어야 합니다. 실제로 존재하지 않는 사용자는 카테고리를 추가할수 없기 때문입니다.
+> 그리고 로직상 기존에 카테고리가 있는지 확인 후, 있을 경우 모두 삭제하고 새로 추가합니다.
+> 즉, 이 API는 카테고리 수정하기 위한 용도로도 사용가능합니다.
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": true
+}
+```
+
+### Exception
+**닉네임이 존재하지 않을 경우**
+```
+{
+    "statusCode": "FAIL",
+    "message": "존재하지 않는 사용자입니다.",
+    "errorCode": "U001"
+}
+```
+**카테고리를 두개를 요청한 것이 아닐 경우**
+```
+{
+    "statusCode": "FAIL",
+    "message": "두개의 카테고리를 지정해야 합니다.",
+    "errorCode": "BC001"
+}
+```
+**요청한 2개의 카테고리에 대해 닉네임이 서로 다를 경우**
+```
+{
+    "statusCode": "FAIL",
+    "message": "요청한 카테고리 2개에 대해 가입하고자하는 사용자의 닉네임이 다릅니다.",
+    "errorCode": "BC002"
+}
+```
+**존재하지 않는 카테고리를 등록하려고 했을 경우**
+```
+{
+    "statusCode": "FAIL",
+    "message": "존재하지 않는 카테고리가 있습니다.",
+    "errorCode": "BC003"
+}
+```
+
 # 2. 친구 API
 ## 2.1. 전화번호 리스트로 친구신청 가능한 리스트 받아오기
 ### URL
