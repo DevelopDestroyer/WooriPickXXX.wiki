@@ -142,3 +142,40 @@
 }
 ```
 
+# 3. 랭크 API
+## 3.1. 특정 유저의 닉네임으로 랭킹정보 가져오기
+### URL
+[GET] /api/rank/friends/{nickname}
+### Request
+``` 
+/api/rank/friends/태호
+```
+> URL Path를 통해 닉네임 정보를 request로 보냅니다.
+
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": [
+        {
+            "friendNickname": "진영",
+            "friendPoint": 95000
+        },
+        {
+            "friendNickname": "태호",
+            "friendPoint": 85000
+        },
+        {
+            "friendNickname": "정민",
+            "friendPoint": 80000
+        }
+    ]
+}
+```
+> 본인을 포함한 친구들의 랭킹정보를 반환합니다. 높은 순서로 오더링 되어 반환됩니다.
+
+### Exception
+> 예외처리 없음
+
