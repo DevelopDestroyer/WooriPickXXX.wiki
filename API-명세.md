@@ -8,6 +8,7 @@
     "name": "이재용",
     "nickname": "이재용",
     "accountNumber": "12345-12345-12345",
+    "accountMoney": "10000000",
     "phoneNumber": "010-1111-1111",
     "password": "000000"
 }
@@ -23,6 +24,7 @@
         "id": 5,
         "phoneNumber": "010-1111-1111",
         "accountNumber": "12345-12345-12345",
+        "accountMoney": "10000000",
         "point": 0
     }
 }
