@@ -68,7 +68,7 @@
 }
 ```
 
-## 1.3. 카테고리
+## 1.3. 카테고리 등록
 ### URL
 [POST] /api/members/category
 ### Request
