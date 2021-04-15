@@ -273,3 +273,26 @@
 ### Exception
 > 예외처리 없음
 
+# 4. 거래 API
+## 4.1. 빠른 구매 (시연을 위한 간편 구매요청)
+### URL
+[GET] /api/trading/buy/fast/{userNickname}/{companyName}/{product}/{price}
+### Request
+``` 
+/api/trading/buy/fast/태호/삼성전자/갤럭시s21/20000
+```
+> 시연을 위해 빠르게 결제를 진행하는 API 입니다.
+
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": true
+}
+```
+> 본인을 포함한 친구들의 랭킹정보를 반환합니다. 높은 순서로 오더링 되어 반환됩니다.
+
+### Exception
+> 예외처리 없음
