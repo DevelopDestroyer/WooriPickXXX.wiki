@@ -132,6 +132,40 @@
 }
 ```
 
+## 1.4. 내 정보 조회
+### URL
+[GET] /api/members/{nickname}
+### Request
+``` 
+/api/members/태호
+```
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": {
+        "name": "이태호",
+        "nickname": "태호",
+        "phoneNumber": "010-1111-1234",
+        "accountNumber": "1004-100-12345",
+        "accountMoney": 500000,
+        "point": 85000
+    }
+}
+```
+
+### Exception
+**존재하지 않는 닉네임일 경우**
+```
+{
+    "statusCode": "FAIL",
+    "message": "존재하지 않는 사용자입니다.",
+    "errorCode": "U001"
+}
+```
+
 # 2. 친구 API
 ## 2.1. 전화번호 리스트로 친구신청 가능한 리스트 받아오기
 ### URL
