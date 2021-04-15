@@ -367,3 +367,67 @@
     "errorCode": "T002"
 }
 ```
+
+## 4.2. 기부 통계
+### URL
+[GET] /api/trading/donation/statistics
+### Request
+``` 
+/api/trading/donation/statistics
+```
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": {
+        "totalDonationMoney": 50000,
+        "donationRatioStatus": [
+            {
+                "donationId": 201,
+                "totalDonationCount": 1
+            },
+            {
+                "donationId": 202,
+                "totalDonationCount": 1
+            },
+            {
+                "donationId": 203,
+                "totalDonationCount": 0
+            },
+            {
+                "donationId": 204,
+                "totalDonationCount": 0
+            },
+            {
+                "donationId": 205,
+                "totalDonationCount": 0
+            }
+        ],
+        "memberDTOs": [
+            {
+                "nickname": "진영",
+                "point": 50000
+            },
+            {
+                "nickname": "태호",
+                "point": 10000
+            },
+            {
+                "nickname": "서진",
+                "point": 0
+            },
+            {
+                "nickname": "정민",
+                "point": 0
+            }
+        ]
+    }
+}
+```
+> 기부페이지 첫화면에 표출돼는 다양한 시각자료를 위한 API 입니다.
+> 이번달 기부 총금액 계산, 카테고리별 기부 카운팅, 지난달 기부왕 추출합니다. 
+
+### Exception
+> 예외처리 없음
