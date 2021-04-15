@@ -292,7 +292,6 @@
     "data": true
 }
 ```
-> 본인을 포함한 친구들의 랭킹정보를 반환합니다. 높은 순서로 오더링 되어 반환됩니다.
 
 ### Exception
 **계좌잔고보다 비싼 제품을 결제하였을 경우**
@@ -301,5 +300,36 @@
     "statusCode": "FAIL",
     "message": "계좌 잔고가 부족합니다.",
     "errorCode": "T001"
+}
+```
+
+## 4.1. 기부하기 (시연을 위한 간편 구매요청)
+### URL
+[POST] /api/trading/donation
+### Request
+``` 
+{
+    "userNickname" : "태호",
+    "donationId" : 101,
+    "donationPoint" : 5100
+}
+```
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": true
+}
+```
+
+### Exception
+**본인이 가진 포인트보다 많은 금액을 기부하려고 할 때**
+```
+{
+    "statusCode": "FAIL",
+    "message": "포인트가 부족합니다.",
+    "errorCode": "T002"
 }
 ```
