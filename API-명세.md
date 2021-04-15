@@ -337,7 +337,7 @@
 }
 ```
 
-## 4.1. 기부하기 (시연을 위한 간편 구매요청)
+## 4.2. 기부하기 (시연을 위한 간편 구매요청)
 ### URL
 [POST] /api/trading/donation
 ### Request
@@ -368,7 +368,7 @@
 }
 ```
 
-## 4.2. 기부 통계
+## 4.3. 기부 통계
 ### URL
 [GET] /api/trading/donation/statistics
 ### Request
