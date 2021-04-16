@@ -166,6 +166,33 @@
 }
 ```
 
+## 1.5. 내 카테고리 조회
+### URL
+[GET] /api/members/{nickname}/category
+### Request
+``` 
+/api/members/태호/category
+```
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": [
+        {
+            "categoryId": 101
+        },
+        {
+            "categoryId": 102
+        }
+    ]
+}
+```
+
+### Exception
+> 예외처리 없음
+
 # 2. 친구 API
 ## 2.1. 전화번호 리스트로 친구신청 가능한 리스트 받아오기
 ### URL
