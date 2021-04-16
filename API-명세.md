@@ -334,6 +334,34 @@
 ### Exception
 > 예외처리 없음
 
+## 3.2. 특정 유저에 대한 혜택 누적 통계 및 순위정보 가져오기 (투게더 페이지)
+### URL
+[GET] /api/members/{userNickname}/together
+### Request
+``` 
+/api/members/태호/together
+```
+> URL Path를 통해 닉네임 정보를 request로 보냅니다.
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": {
+        "thisMonthBenefitPoint": 6000,
+        "ago3MonthBenefitPoint": 223450,
+        "myRank": 80,
+        "aveRank": 60
+    }
+}
+```
+> 이번달 혜택 누적, 지난 3개월 혜택 누적, 나의 랭킹 순위퍼센테이지, 전체 평균 금액의 순위 정보를 반환합니다.
+> 투게더 페이지에서 필요한 모든 정보들을 포함하고 있습니다. 
+
+### Exception
+> 예외처리 없음
+
 # 4. 거래 API
 ## 4.1. 빠른 구매 (시연을 위한 간편 구매요청)
 ### URL
