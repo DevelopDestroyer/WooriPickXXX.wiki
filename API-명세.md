@@ -487,3 +487,125 @@
 
 ### Exception
 > 예외처리 없음
+
+# 5. 제휴회사 API
+## 5.1. 제휴회사 리스트 받아오기
+### URL
+[GET] /api/{userNickname}/company
+### Request
+``` 
+/api/태호/company
+```
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": [
+        {
+            "companyName": "더피커",
+            "categoryId": 101,
+            "description": "건강한 자원의 순환을 위해 지속가능한 생활 대안 제품 판매",
+            "thumbNailPath": "/images/company/1.png",
+            "totalLike": 13,
+            "userLike": false
+        },
+        {
+            "companyName": "보틀팩토리",
+            "categoryId": 101,
+            "description": "일회용품을 줄이기 위한 텀블러 테이크아웃 서비스 제공",
+            "thumbNailPath": "/images/company/2.png",
+            "totalLike": 19,
+            "userLike": false
+        },
+        {
+            "companyName": "지구샵",
+            "categoryId": 101,
+            "description": "낭비 없는 소비를 위한 생필품 및 식품 판매",
+            "thumbNailPath": "/images//company/3.png",
+            "totalLike": 34,
+            "userLike": true
+        },
+        {
+            "companyName": "송포어스",
+            "categoryId": 101,
+            "description": "제로웨이스트를 위한 상품 판매와 비건 카페를 동시 운영",
+            "thumbNailPath": "/images/company/4.jpg",
+            "totalLike": 36,
+            "userLike": false
+        },
+        {
+            "companyName": "지구별가게",
+            "categoryId": 101,
+            "description": "다회용품 브랜드 `소락`이 만든 제로웨이스트 제품 판매",
+            "thumbNailPath": "/images/company/5.jpg",
+            "totalLike": 37,
+            "userLike": false
+        }
+    ]
+}
+```
+> 제휴회사정보 리스트 페이지에서 사용하는 API 입니다.
+> 사용자가 좋아요를 누른 기업이라면 userLike가 true값을 가집니다.
+
+### Exception
+> 예외처리 없음
+
+## 5.2. 좋아요 추가
+### URL
+[POST] /api/company/like
+### Request
+``` 
+{
+    "companyName": "지구별가게",
+    "userNickname": "태호"
+}
+```
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": true
+}
+```
+
+### Exception
+**이미 좋아요인데 또 좋아요를 시도할 경우**
+```
+{
+    "statusCode": "FAIL",
+    "message": "이미 좋아요를 눌렀습니다.",
+    "errorCode": "C001"
+}
+```
+
+## 5.3. 좋아요 취소
+### URL
+[DELETE] /api/company/like
+### Request
+``` 
+{
+    "companyName": "지구별가게",
+    "userNickname": "태호"
+}
+```
+> METHOD가 DELETE임에 유의합니다
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": true
+}
+```
+
+### Exception
+> 예외처리 없음
+
+
+
+## 감사합니다!
