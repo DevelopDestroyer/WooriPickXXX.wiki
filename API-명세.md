@@ -190,6 +190,29 @@
 }
 ```
 
+## 1.6. 카테고리 추천 (우리은행API 연동과 코사인유사도측정 기반 추천시스템)
+### URL
+[GET] /api/members/{nickname}/category/recommend
+### Request
+``` 
+/api/members/태호/category/recommend
+```
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": [
+        {
+            "categoryId": 101
+        },
+        {
+            "categoryId": 102
+        }
+    ]
+}
+```
 ### Exception
 > 예외처리 없음
 
