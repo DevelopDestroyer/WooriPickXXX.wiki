@@ -528,24 +528,28 @@
     "data": [
         {
             "companyName": "지구샵",
+            "categoryId": 101,
             "totalBuyPrice": -10000,
             "point": 3000,
             "date": "2021-04-17"
         },
         {
             "companyName": "송포어스",
+            "categoryId": 101,
             "totalBuyPrice": -10000,
             "point": 3000,
             "date": "2021-04-15"
         },
         {
             "companyName": "지구샵",
+            "categoryId": 101,
             "totalBuyPrice": -10000,
             "point": 123450,
             "date": "2021-03-15"
         },
         {
             "companyName": "연화바루",
+            "categoryId": 101,
             "totalBuyPrice": -10000,
             "point": 100000,
             "date": "2021-02-23"
