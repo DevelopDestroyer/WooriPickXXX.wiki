@@ -511,6 +511,53 @@
 ### Exception
 > 예외처리 없음
 
+
+## 4.4. 나의 혜택 적립 내역
+### URL
+[GET] /api/trading/benefits/{userNickname}
+### Request
+``` 
+/api/trading/benefits/태호
+```
+
+### Response
+```
+{
+    "statusCode": "OK",
+    "message": "SUCCESS",
+    "data": [
+        {
+            "companyName": "지구샵",
+            "totalBuyPrice": -10000,
+            "point": 3000,
+            "date": "2021-04-17"
+        },
+        {
+            "companyName": "송포어스",
+            "totalBuyPrice": -10000,
+            "point": 3000,
+            "date": "2021-04-15"
+        },
+        {
+            "companyName": "지구샵",
+            "totalBuyPrice": -10000,
+            "point": 123450,
+            "date": "2021-03-15"
+        },
+        {
+            "companyName": "연화바루",
+            "totalBuyPrice": -10000,
+            "point": 100000,
+            "date": "2021-02-23"
+        }
+    ]
+}
+```
+> 최근 순으로 나열하여 보내줍니다
+
+### Exception
+> 예외처리 없음
+
 # 5. 제휴회사 API
 ## 5.1. 제휴회사 리스트 받아오기
 ### URL
