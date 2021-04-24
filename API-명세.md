@@ -776,6 +776,107 @@ value : 정민;우리핏베네핏 기부;15000;구호물품;2021-05-01
 ### Exception
 > 예외처리 없음
 
+# 7. 우리은행 API
+## 7.1. 전화번호 기반으로 계좌리스트 불러오기
+### URL
+[GET] /api/wooribank/userPhoneNumber/{userPhoneNumber}/accounts
+### Request
+``` 
+/api/wooribank/userPhoneNumber/010-0000-0000/accounts
+```
 
+### Response
+```
+{
+    "dataHeader": {},
+    "dataBody": {
+        "GRID_CNT": "6",
+        "GRID": [
+            {
+                "ACNO": "10023898*****",
+                "ACCT_KND": "P",
+                "PRD_NM": "WON 통장",
+                "CUCD": "KRW",
+                "PBOK_BAL": "2014050.000",
+                "FAXC_BAL": "0.000",
+                "NEW_DT": "2021-02-18",
+                "XPR_DT": "2022-02-18",
+                "ADNT_RGS_YN": "N",
+                "PSKL_ACT_YN": "Y",
+                "ACT_STCD": "D"
+            },
+            {
+                "ACNO": "10022821*****",
+                "ACCT_KND": "P",
+                "PRD_NM": "위비모바일통장",
+                "CUCD": "KRW",
+                "PBOK_BAL": "28012200.000",
+                "FAXC_BAL": "0.000",
+                "NEW_DT": "2021-03-10",
+                "XPR_DT": "2022-02-28",
+                "ADNT_RGS_YN": "N",
+                "PSKL_ACT_YN": "N",
+                "ACT_STCD": "A"
+            },
+            {
+                "ACNO": "10021778*****",
+                "ACCT_KND": "P",
+                "PRD_NM": "스무살우리 통장",
+                "CUCD": "KRW",
+                "PBOK_BAL": "458900.000",
+                "FAXC_BAL": "0.000",
+                "NEW_DT": "2020-04-09",
+                "XPR_DT": "2022-03-10",
+                "ADNT_RGS_YN": "Y",
+                "PSKL_ACT_YN": "N",
+                "ACT_STCD": "D"
+            },
+            {
+                "ACNO": "10404860*****",
+                "ACCT_KND": "J",
+                "PRD_NM": "우리 Magic6 적금",
+                "CUCD": "KRW",
+                "PBOK_BAL": "360000.000",
+                "FAXC_BAL": "0.000",
+                "NEW_DT": "2020-10-26",
+                "XPR_DT": "2021-10-26",
+                "ADNT_RGS_YN": "N",
+                "PSKL_ACT_YN": "Y",
+                "ACT_STCD": "D"
+            },
+            {
+                "ACNO": "10730751*****",
+                "ACCT_KND": "U",
+                "PRD_NM": "주택청약종합저축",
+                "CUCD": "KRW",
+                "PBOK_BAL": "6920000.000",
+                "FAXC_BAL": "0.000",
+                "NEW_DT": "2020-10-26",
+                "XPR_DT": "2048-09-09",
+                "ADNT_RGS_YN": "Y",
+                "PSKL_ACT_YN": "N",
+                "ACT_STCD": "A"
+            },
+            {
+                "ACNO": "120674*******",
+                "ACCT_KND": "L",
+                "PRD_NM": "가계적금관계대출",
+                "CUCD": "KRW",
+                "PBOK_BAL": "0000000.000",
+                "FAXC_BAL": "0.000",
+                "NEW_DT": "2021-04-04",
+                "XPR_DT": "2021-06-23",
+                "ADNT_RGS_YN": "",
+                "PSKL_ACT_YN": "N",
+                "ACT_STCD": "D"
+            }
+        ]
+    }
+}
+```
+> ACCT_KND값이 P인 계좌정보를 활용하세요. PBOK_BAL값이 계좌잔액입니다만, 0값이 오므로 사용하는건 권장하지 않습니다. 시연 시 다른 금액으로 accountMoney값을 전송해주세요.
+
+### Exception
+> 예외처리 없음
 
 # 끝 ! 감사합니다 :)
