@@ -415,7 +415,7 @@
 }
 ```
 
-## 4.2. 기부하기 (시연을 위한 간편 구매요청)
+## 4.2. 기부하기
 ### URL
 [POST] /api/trading/donation
 ### Request
@@ -680,6 +680,99 @@
 ### Exception
 > 예외처리 없음
 
+# 6. 블록체인 API
+## 6.1. 기부 블록체인 조회
+### URL
+[GET] /api/blocks
+### Request
+``` 
+/api/blocks
+```
+
+### Response
+```
+[
+    {
+        "hash": "000006fc615cfe3026da94ab8d9b0e988a425385bf65cd8a18392b63fd7948a1",
+        "previousHash": "000001576ca15a729644e0ddcb11b5d728f6364174d26990512cfb752aafae54",
+        "data": "너구리;우리핏베네핏 기부;3000;동물보호;2021-04-30",
+        "timeStamp": 1619242336119,
+        "nonce": 149987,
+        "target": "00000",
+        "targetDepth": 5
+    },
+    {
+        "hash": "000001576ca15a729644e0ddcb11b5d728f6364174d26990512cfb752aafae54",
+        "previousHash": "000006fc615cfe3026da94ab8d9b0e988a425385bf65cd8a18392b63fd7948a1",
+        "data": "리리;우리핏베네핏 기부;3000;친환경;2021-04-30",
+        "timeStamp": 1619242307746,
+        "nonce": 603972,
+        "target": "00000",
+        "targetDepth": 5
+    },
+    {
+        "hash": "000006fc615cfe3026da94ab8d9b0e988a425385bf65cd8a18392b63fd7948a1",
+        "previousHash": "0",
+        "data": "우리은행;월드비전;5000000;아동 - 노인;2021-04-30",
+        "timeStamp": 1619242137296,
+        "nonce": 1285662,
+        "target": "00000",
+        "targetDepth": 5
+    }
+]
+```
+
+### Exception
+> 예외처리 없음
+
+## 6.2. 블록체인 등록
+> ⚠️ 이 API는 테스트 용도이므로 프론트엔드에서 사용하지 않도록 유의합니다.
+> "4.2 기부하기" API를 이용하면, 기부내역이 자동으로 블록체인에 등록됩니다.
+### URL
+[POST] /api/blocks
+### Request
+body request 타입 : form-data
+key명 : data
+``` 
+key : data
+value : 정민;우리핏베네핏 기부;15000;구호물품;2021-05-01
+```
+
+### Response
+```
+[
+    {
+        "hash": "000006fc615cfe3026da94ab8d9b0e988a425385bf65cd8a18392b63fd7948a1",
+        "previousHash": "000001576ca15a729644e0ddcb11b5d728f6364174d26990512cfb752aafae54",
+        "data": "너구리;우리핏베네핏 기부;3000;동물보호;2021-04-30",
+        "timeStamp": 1619242336119,
+        "nonce": 149987,
+        "target": "00000",
+        "targetDepth": 5
+    },
+    {
+        "hash": "000001576ca15a729644e0ddcb11b5d728f6364174d26990512cfb752aafae54",
+        "previousHash": "000006fc615cfe3026da94ab8d9b0e988a425385bf65cd8a18392b63fd7948a1",
+        "data": "리리;우리핏베네핏 기부;3000;친환경;2021-04-30",
+        "timeStamp": 1619242307746,
+        "nonce": 603972,
+        "target": "00000",
+        "targetDepth": 5
+    },
+    {
+        "hash": "000006fc615cfe3026da94ab8d9b0e988a425385bf65cd8a18392b63fd7948a1",
+        "previousHash": "0",
+        "data": "우리은행;월드비전;5000000;아동 - 노인;2021-04-30",
+        "timeStamp": 1619242137296,
+        "nonce": 1285662,
+        "target": "00000",
+        "targetDepth": 5
+    }
+]
+```
+
+### Exception
+> 예외처리 없음
 
 
 
